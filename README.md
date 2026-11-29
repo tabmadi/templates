@@ -23,7 +23,7 @@ Every template follows one documentation convention and one toolchain. This repo
 | Size | Repos | README sections | ADRs | Requirements |
 | --- | --- | --- | --- | --- |
 | Platform | `sovereign-platform-template`, `nextjs-mvp-template` | Platform, per ADR-0001 | A full set, with the shared toolchain ADRs 0100 to 0105 | ADR-0602 and requirements files with IDs that tests cite |
-| Template | The other templates | Template, per ADR-0001 | 0000 foundations, 0001 doc rules, the shared toolchain ADRs 0100 to 0105, and 0110 for the language | The rule in ADR-0001 only. The sample has no requirements file |
+| Template | The other templates | Template, per ADR-0001 | 0000 foundations, 0001 doc rules, the shared toolchain ADRs 0100 to 0105, 0110 for the language and its tools, and the platform number for any other topic, such as 0300 for data | The rule in ADR-0001 only. The sample has no requirements file |
 
 ### Where the convention lives
 
