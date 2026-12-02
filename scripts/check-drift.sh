@@ -6,39 +6,17 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SOURCE="$ROOT/templates/github-project-template"
 
-# Files that every template holds unchanged.
-SHARED=(
-  .config/cog.toml
-  .config/dprint.json
-  .config/gitleaks.toml
-  .config/renovate.json
-  .config/rumdl.toml
-  .envrc
-  .gitattributes
-  .github/CODE_OF_CONDUCT.md
-  .github/ISSUE_TEMPLATE/bug_report.yml
-  .github/ISSUE_TEMPLATE/documentation_improvement.yml
-  .github/ISSUE_TEMPLATE/feature_request.yml
-  .github/ISSUE_TEMPLATE/maintenance.yml
-  .github/PULL_REQUEST_TEMPLATE.md
-  .github/SECURITY.md
-  .github/labels.yml
-  .github/renovate.json
-  .github/workflows/check.yml
-  .github/workflows/renovate.yml
-  LICENSE
-  docs/adr/0001-documentation-conventions.md
-  docs/adr/0100-toolchain.md
-  docs/adr/0101-source-control-and-ci.md
-  docs/adr/0102-dependency-updates.md
-  docs/adr/0103-tasks.md
-  docs/adr/0104-formatters-and-linters.md
-  docs/adr/0105-editor.md
-  docs/adr/_template.md
-  docs/egress.md
-)
+# Files that every template holds unchanged: the shared-file list of the source, which its projects also keep, plus the files
+# that a template keeps and a project rewrites.
+mapfile -t SHARED < <(grep -v -e '^#' -e '^$' "$SOURCE/template/shared.txt")
+SHARED+=(LICENSE .github/SECURITY.md template/shared.txt)
 
 # A platform keeps its long form of ADR-0001. Its section of shared terms still matches the source.
+# A platform also keeps a long form of some base ADRs. Each holds every rule line of the base ADR, word for word.
+declare -A LONG_FORM=(
+  [sovereign-platform-template]="docs/adr/0002-tool-adoption.md docs/adr/0112-release-and-versioning.md docs/adr/0202-secrets.md docs/adr/0203-policy-enforcement.md docs/adr/0301-data-lifecycle-privacy.md docs/adr/0602-behaviour-requirements.md docs/adr/0701-product-design-and-discovery.md"
+  [nextjs-mvp-template]="docs/adr/0602-behaviour-requirements.md"
+)
 PLATFORM=(nextjs-mvp-template sovereign-platform-template)
 ADR_0001=docs/adr/0001-documentation-conventions.md
 # A platform can add its own package rules and custom managers to the Renovate config, such as a hold on a major
@@ -61,6 +39,14 @@ shared_terms() {
   awk '/^### Shared terms$/ { on = 1 } on && /^##/ && !/^### Shared terms$/ { exit } on' "$1"
 }
 
+# Prints each rule line of the base ADR $1 that the long form $2 does not hold.
+missing_rules() {
+  local line
+  while IFS= read -r line; do
+    grep -qxF -- "$line" "$2" || echo "$line"
+  done < <(awk '/^## Rules$/ { on = 1; next } on && /^- /' "$1")
+}
+
 drift=0
 checked=0
 for repo in "$ROOT"/templates/*; do
@@ -69,6 +55,13 @@ for repo in "$ROOT"/templates/*; do
   platform=0
   for p in "${PLATFORM[@]}"; do [[ "$name" == "templates/$p" ]] && platform=1; done
   for f in "${SHARED[@]}"; do
+    if [[ " ${LONG_FORM[${name#templates/}]:-} " == *" $f "* ]]; then
+      if [[ -n "$(missing_rules "$SOURCE/$f" "$repo/$f")" ]]; then
+        echo "$name: $f does not hold every rule of the base ADR"
+        drift=1
+      fi
+      continue
+    fi
     if [[ "$name" == "templates/sovereign-platform-template" && " ${OWN_RENOVATE_RUN[*]} " == *" $f "* ]]; then
       [[ -f "$repo/$f" ]] || { echo "$name: $f is missing"; drift=1; }
       continue
