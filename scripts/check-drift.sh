@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Compares the shared files of every template on the Nix baseline with github-project-template,
 # the source of the convention. A template without flake.nix is not on the baseline, so it is skipped.
-# The examples keep their own toolchain, so they are not checked.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

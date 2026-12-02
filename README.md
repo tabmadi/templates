@@ -1,19 +1,18 @@
-# Blueprints
+# Templates
 
-The index of my GitHub templates and example projects. I start new work from one of these blueprints, not from zero. This repo tracks each one as a git submodule, so I can browse, update, and keep them in step from one place.
+The index of my GitHub templates. I start new work from one of these templates, not from zero. This repo tracks each one as a git submodule, so I can browse, update, and keep them in step from one place.
 
 ## Layout
 
 | Path | Holds |
 | --- | --- |
 | `templates/` | Bases to start a new project from |
-| `examples/` | Projects that each teach one stack or integration |
 | `tools/` | The shared code that every template runs: tabkit |
 | `scripts/` | Scripts that act on every submodule at once |
 
 ## Conventions
 
-Every template follows one documentation convention and one toolchain. This repo exists to keep them the same in every template. The examples keep their own toolchain and docs, and these conventions do not apply to them.
+Every template follows one documentation convention and one toolchain. This repo exists to keep them the same in every template.
 
 - **Simple English, no emoji.** This applies to every README, doc, comment, and `AGENTS.md`. tabkit checks it.
 - **Each kind of doc has one place.** The README helps a reader choose the repo and start. `docs/` holds procedures and lookups. An ADR holds a decision.
@@ -60,23 +59,6 @@ To change a copied rule:
 
 One rule draws the line. One machine without an orchestrator is the `self-hosted` mode of `nextjs-mvp-template`. More than one machine, or Kubernetes, is `sovereign-platform-template`.
 
-## Examples
-
-| Example | Status | Description |
-| --- | --- | --- |
-| [central-limit-order-book-example](https://github.com/tabmadi/central-limit-order-book-example) | Complete | An order book and matching engine in TypeScript on Bun, small enough to read in one sitting |
-| [go-oapi-sqlc-example](https://github.com/tabmadi/go-oapi-sqlc-example) | Complete | A Go REST API built contract first, with `oapi-codegen` for the server and `sqlc` for the queries |
-| [oapi-codegen-custom-generator-example](https://github.com/tabmadi/oapi-codegen-custom-generator-example) | Complete | A custom Go code generator on the `oapi-codegen` loader and `text/template` |
-| [go-tyk-example](https://github.com/tabmadi/go-tyk-example) | Complete | A Go service behind the Tyk gateway, which validates requests against the OpenAPI spec |
-| [python-stripe-example](https://github.com/tabmadi/python-stripe-example) | Complete | A Stripe Checkout Session from Python, with typed settings from `pydantic-settings` |
-| [zendriver-example](https://github.com/tabmadi/zendriver-example) | Complete | Passive scraping with Zendriver, which reads network traffic through the Chrome DevTools Protocol |
-| [react-auth0-example](https://github.com/tabmadi/react-auth0-example) | Complete | Auth0 sign-in and an API access token in a React app |
-| [react-powersync-example](https://github.com/tabmadi/react-powersync-example) | Complete | A local-first SQLite database in the browser with PowerSync and React |
-| [pants-example](https://github.com/tabmadi/pants-example) | Complete | A Python monorepo built with Pants, with one PEX for each service |
-| [hardhat-example](https://github.com/tabmadi/hardhat-example) | Incomplete | A Hardhat project with the toolchain set up, and no contract yet |
-| [moon-example](https://github.com/tabmadi/moon-example) | Incomplete | A monorepo managed with moon. The repo has no code yet |
-| [temporal-example](https://github.com/tabmadi/temporal-example) | Incomplete | A Temporal workflow. The repo has no code yet |
-
 ## Tools
 
 A template runs this code through a pinned tag, never through these checkouts. A change here reaches a template only when the template moves its pin.
@@ -98,7 +80,7 @@ A template runs this code through a pinned tag, never through these checkouts. A
 Clone with the submodules:
 
 ```bash
-git clone --recurse-submodules git@github.com:tabmadi/blueprints.git
+git clone --recurse-submodules git@github.com:tabmadi/templates.git
 ```
 
 In a clone without them, fetch them:
@@ -109,26 +91,23 @@ git submodule update --init --recursive
 
 ## Updating submodules
 
-Pull the latest commits of every blueprint:
+Pull the latest commits of every template:
 
 ```bash
 git submodule update --remote --merge
 ```
 
-Pull the latest commits of one blueprint:
+Pull the latest commits of one template:
 
 ```bash
 git submodule update --remote templates/go-template
 ```
 
-## Adding a blueprint
+## Adding a template
 
 ```bash
 # A template
 git submodule add git@github.com:tabmadi/<name>.git templates/<name>
-
-# An example
-git submodule add git@github.com:tabmadi/<name>.git examples/<name>
 
 # A tool
 git submodule add git@github.com:tabmadi/<name>.git tools/<name>

@@ -10,48 +10,12 @@
 [submodule "templates/ts-template"]
 	path = templates/ts-template
 	url = git@github.com:tabmadi/ts-template.git
-[submodule "examples/go-tyk-example"]
-	path = examples/go-tyk-example
-	url = git@github.com:tabmadi/go-tyk-example.git
-[submodule "examples/zendriver-example"]
-	path = examples/zendriver-example
-	url = git@github.com:tabmadi/zendriver-example.git
-[submodule "examples/python-stripe-example"]
-	path = examples/python-stripe-example
-	url = git@github.com:tabmadi/python-stripe-example.git
-[submodule "examples/react-auth0-example"]
-	path = examples/react-auth0-example
-	url = git@github.com:tabmadi/react-auth0-example.git
-[submodule "examples/go-oapi-sqlc-example"]
-	path = examples/go-oapi-sqlc-example
-	url = git@github.com:tabmadi/go-oapi-sqlc-example.git
-[submodule "examples/react-powersync-example"]
-	path = examples/react-powersync-example
-	url = git@github.com:tabmadi/react-powersync-example.git
-[submodule "examples/hardhat-example"]
-	path = examples/hardhat-example
-	url = git@github.com:tabmadi/hardhat-example.git
-[submodule "examples/temporal-example"]
-	path = examples/temporal-example
-	url = git@github.com:tabmadi/temporal-example.git
-[submodule "examples/moon-example"]
-	path = examples/moon-example
-	url = git@github.com:tabmadi/moon-example.git
-[submodule "examples/pants-example"]
-	path = examples/pants-example
-	url = git@github.com:tabmadi/pants-example.git
-[submodule "examples/oapi-codegen-custom-generator-example"]
-	path = examples/oapi-codegen-custom-generator-example
-	url = git@github.com:tabmadi/oapi-codegen-custom-generator-example.git
 [submodule "templates/sovereign-platform-template"]
 	path = templates/sovereign-platform-template
 	url = git@github.com:tabmadi/sovereign-platform-template.git
 [submodule "templates/nextjs-mvp-template"]
 	path = templates/nextjs-mvp-template
 	url = git@github.com:tabmadi/nextjs-mvp-template.git
-[submodule "examples/central-limit-order-book-example"]
-	path = examples/central-limit-order-book-example
-	url = git@github.com:tabmadi/central-limit-order-book-example.git
 [submodule "tools/tabkit"]
 	path = tools/tabkit
 	url = git@github.com:tabmadi/tabkit.git
