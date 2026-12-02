@@ -25,3 +25,6 @@
 [submodule "templates/laravel-template"]
 	path = templates/laravel-template
 	url = git@github.com:tabmadi/laravel-template.git
+[submodule "tools/tabflow"]
+	path = tools/tabflow
+	url = git@github.com:tabmadi/tabflow.git

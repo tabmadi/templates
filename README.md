@@ -7,7 +7,7 @@ The index of my GitHub templates. I start new work from one of these templates, 
 | Path | Holds |
 | --- | --- |
 | `templates/` | Bases to start a new project from |
-| `tools/` | The shared code that every template runs: tabkit |
+| `tools/` | The shared tools: tabkit, which every template runs, and tabflow, which a repo can add |
 | `scripts/` | Scripts that act on every submodule at once |
 
 ## Conventions
@@ -66,6 +66,7 @@ A template runs this code through a pinned tag, never through these checkouts. A
 | Tool | Description |
 | --- | --- |
 | [tabkit](https://github.com/tabmadi/tabkit) | One versioned repository for the custom rules and generators, the shared Nix toolchain, opt-in flake modules, and opt-in NixOS modules |
+| [tabflow](https://github.com/tabmadi/tabflow) | The work of AI agents and a person, through a GitHub board and a Todoist inbox. A repo adds it to its dev shell when it wants that workflow |
 
 ## Scripts
 
