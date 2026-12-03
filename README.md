@@ -31,6 +31,7 @@ Every template follows one documentation convention and one toolchain. This repo
 | [github-project-template](https://github.com/tabmadi/github-project-template) | The files that every repo copies: ADR-0001, the configs in `.config/`, the GitHub forms, and the label set |
 | [tabkit](https://github.com/tabmadi/tabkit), in `tools/` | The shared code: the rules and generators, the dev shell, the git hooks, the checks, the opt-in modules for templates, Bun, Go, and shell, and the NixOS modules |
 | ADR-0001 in `sovereign-platform-template` | The long form of the doc rules, for a platform |
+| [agent-template](https://github.com/tabmadi/agent-template) | The agent layer: ADR-0800, the session guide, and the sections of `AGENTS.md`. A repo that agents work in pins this template |
 
 ### Keeping the copies in sync
 
@@ -49,6 +50,7 @@ To change a copied rule:
 | [github-project-template](https://github.com/tabmadi/github-project-template) | Template | The language-agnostic base: community files, issue and PR forms, the pinned toolchain, git hooks, the CI gate, and the doc rules |
 | [go-template](https://github.com/tabmadi/go-template) | Template | Go with the Standard Go Project Layout, every `golangci-lint` linter, and a static binary |
 | [python-template](https://github.com/tabmadi/python-template) | Template | Python with the `src` layout, `uv`, `ruff` with every rule, `pyrefly`, and `pytest` |
+| [agent-template](https://github.com/tabmadi/agent-template) | Template | python-template with the agent layer: tabflow in the dev shell, ADR-0800 for the workflow, one session guide, a register of outward actions, and an `AGENTS.md` with fixed sections |
 | [php-template](https://github.com/tabmadi/php-template) | Template | PHP command-line projects and packages with Composer, Mago, and PHPUnit |
 | [laravel-template](https://github.com/tabmadi/laravel-template) | Template | A Laravel app with Blade, SQLite, Larastan, and sandboxed Nix checks |
 | [ts-template](https://github.com/tabmadi/ts-template) | Template | TypeScript on Bun with Biome and a strict `tsconfig`, and no build step |
@@ -66,7 +68,7 @@ A template runs this code through a pinned tag, never through these checkouts. A
 | Tool | Description |
 | --- | --- |
 | [tabkit](https://github.com/tabmadi/tabkit) | One versioned repository for the custom rules and generators, the shared Nix toolchain, opt-in flake modules, and opt-in NixOS modules |
-| [tabflow](https://github.com/tabmadi/tabflow) | The work of AI agents and a person, through a GitHub board and a Todoist inbox. A repo adds it to its dev shell when it wants that workflow |
+| [tabflow](https://github.com/tabmadi/tabflow) | The work of AI agents and a person, through a GitHub board and a Todoist inbox. agent-template holds it in its dev shell, per ADR-0800 |
 
 ## Scripts
 
@@ -74,7 +76,7 @@ A template runs this code through a pinned tag, never through these checkouts. A
 | --- | --- |
 | `scripts/commit-all.sh "message"` | Commits all changes, staged, unstaged, and untracked, in every submodule and then in this repo, with one message |
 | `scripts/push-all.sh` | Pushes the current branch of every submodule and then of this repo |
-| `scripts/check-drift.sh` | Compares the shared files of every template on the Nix baseline with github-project-template |
+| `scripts/check-drift.sh` | Compares the shared files of every template on the Nix baseline with github-project-template, and agent-template with python-template |
 
 ## Getting started
 

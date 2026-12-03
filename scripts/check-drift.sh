@@ -25,6 +25,8 @@ RENOVATE=.github/renovate.json
 # A template can add its own lines after the shared lines of .gitattributes, such as a Linguist rule for a file that
 # only its stack generates.
 GITATTRIBUTES=.gitattributes
+# agent-template shares the agent layer too, so its shared-file list is the list of the source plus these lines.
+AGENT_SHARED=(docs/adr/0800-agent-workflow.md docs/agent-session.md)
 # Sovereign runs Renovate for GitHub and Forgejo, with its own groups, per its ADR-0117.
 OWN_RENOVATE_RUN=(.config/renovate.json .github/workflows/renovate.yml)
 
@@ -87,6 +89,13 @@ for repo in "$ROOT"/templates/*; do
       fi
       continue
     fi
+    if [[ "$name" == "templates/agent-template" && "$f" == template/shared.txt ]]; then
+      if [[ "$({ cat "$SOURCE/$f"; printf '%s\n' "${AGENT_SHARED[@]}"; } | grep -v -e '^#' -e '^$' | sort)" != "$(grep -v -e '^#' -e '^$' "$repo/$f" | sort)" ]]; then
+        echo "$name: $f is not the list of github-project-template plus the agent layer"
+        drift=1
+      fi
+      continue
+    fi
     if [[ ! -f "$repo/$f" ]]; then
       echo "$name: $f is missing"
       drift=1
@@ -108,6 +117,25 @@ for repo in "$ROOT"/tools/*; do
     fi
   done
 done
+
+# agent-template is python-template with the agent layer added. Every other file matches python-template, except
+# the files that carry the name of the template.
+PYTHON="$ROOT/templates/python-template"
+AGENT="$ROOT/templates/agent-template"
+OWN_FILES=(AGENTS.md README.md .gitignore flake.nix flake.lock pyproject.toml uv.lock docs/adr/README.md
+  template/AGENTS.md template/adr/0000-template-contract.md template/scope.nix template/shared.txt)
+if [[ -d "$AGENT" ]]; then
+  while IFS= read -r f; do
+    [[ " ${OWN_FILES[*]} " == *" $f "* ]] && continue
+    if [[ ! -f "$AGENT/$f" ]]; then
+      echo "templates/agent-template: $f is missing"
+      drift=1
+    elif ! cmp -s "$PYTHON/$f" "$AGENT/$f"; then
+      echo "templates/agent-template: $f differs from python-template"
+      drift=1
+    fi
+  done < <(git -C "$PYTHON" ls-files)
+fi
 
 if [[ $drift -eq 0 ]]; then
   echo "No drift. Templates checked against github-project-template: $checked."

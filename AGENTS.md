@@ -7,3 +7,4 @@ Read [README.md](README.md) first. Its [Conventions](README.md#conventions) sect
 - After a change to a copied file, run `scripts/check-drift.sh`.
 - Commit inside each changed submodule first, then commit the new pointers here. Never push.
 - No backward compatibility. Never commit a command, option, or config field that exists only for a migration, such as a rename map or a deprecated fallback. Run the migration once by hand, and commit only the end state.
+- agent-template is python-template with the agent layer added. A change to python-template goes to agent-template in the same pass.

@@ -28,3 +28,6 @@
 [submodule "tools/tabflow"]
 	path = tools/tabflow
 	url = git@github.com:tabmadi/tabflow.git
+[submodule "templates/agent-template"]
+	path = templates/agent-template
+	url = git@github.com:tabmadi/agent-template.git
