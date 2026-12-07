@@ -28,7 +28,7 @@ GITATTRIBUTES=.gitattributes
 # agent-template shares the agent layer too, so its shared-file list is the list of the source plus these lines.
 AGENT_SHARED=(docs/adr/0800-agent-workflow.md docs/agent-session.md)
 # Sovereign runs Renovate for GitHub and Forgejo, with its own groups, per its ADR-0117.
-OWN_RENOVATE_RUN=(.config/renovate.json .github/workflows/renovate.yml)
+OWN_RENOVATE_RUN=(.config/renovate-global.json .github/workflows/renovate.yml)
 
 # Prints a Renovate config without the package rules that the source does not have, and without custom managers.
 renovate_shared() {
