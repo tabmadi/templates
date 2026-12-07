@@ -19,12 +19,6 @@
 [submodule "tools/tabkit"]
 	path = tools/tabkit
 	url = git@github.com:tabmadi/tabkit.git
-[submodule "templates/php-template"]
-	path = templates/php-template
-	url = git@github.com:tabmadi/php-template.git
-[submodule "templates/laravel-template"]
-	path = templates/laravel-template
-	url = git@github.com:tabmadi/laravel-template.git
 [submodule "tools/tabflow"]
 	path = tools/tabflow
 	url = git@github.com:tabmadi/tabflow.git
