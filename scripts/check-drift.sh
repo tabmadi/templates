@@ -25,6 +25,8 @@ RENOVATE=.github/renovate.json
 # A template can add its own lines after the shared lines of .gitattributes, such as a Linguist rule for a file that
 # only its stack generates.
 GITATTRIBUTES=.gitattributes
+# Each repo states its own security standing in one section of SECURITY.md. The rest of the file matches the source.
+SECURITY=.github/SECURITY.md
 # agent-template shares the agent layer too, so its shared-file list is the list of the source plus these lines.
 AGENT_SHARED=(docs/adr/0800-agent-workflow.md docs/agent-session.md)
 # Sovereign runs Renovate for GitHub and Forgejo, with its own groups, per its ADR-0117.
@@ -34,6 +36,11 @@ OWN_RENOVATE_RUN=(.config/renovate-global.json .github/workflows/renovate.yml)
 renovate_shared() {
   jq -S --slurpfile src "$SOURCE/$RENOVATE" \
     '.packageRules |= map(select(. as $r | $src[0].packageRules | index([$r]))) | del(.customManagers)' "$1"
+}
+
+# Prints a SECURITY.md without its section of security standing.
+without_standing() {
+  awk '/^## Security standing$/ { skip = 1; next } skip && /^## / { skip = 0 } !skip' "$1"
 }
 
 # Prints the section of shared terms of an ADR-0001: from its heading to the next heading.
@@ -78,6 +85,13 @@ for repo in "$ROOT"/templates/*; do
     if [[ $platform -eq 1 && "$f" == "$RENOVATE" && -f "$repo/$f" ]]; then
       if [[ "$(renovate_shared "$SOURCE/$f")" != "$(renovate_shared "$repo/$f")" ]]; then
         echo "$name: $f, without its own package rules, differs from github-project-template"
+        drift=1
+      fi
+      continue
+    fi
+    if [[ "$f" == "$SECURITY" && -f "$repo/$f" ]]; then
+      if [[ "$(without_standing "$SOURCE/$f")" != "$(without_standing "$repo/$f")" ]]; then
+        echo "$name: $f, without its security standing, differs from github-project-template"
         drift=1
       fi
       continue
@@ -130,6 +144,11 @@ if [[ -d "$AGENT" ]]; then
     if [[ ! -f "$AGENT/$f" ]]; then
       echo "templates/agent-template: $f is missing"
       drift=1
+    elif [[ "$f" == "$SECURITY" ]]; then
+      if [[ "$(without_standing "$PYTHON/$f")" != "$(without_standing "$AGENT/$f")" ]]; then
+        echo "templates/agent-template: $f, without its security standing, differs from python-template"
+        drift=1
+      fi
     elif ! cmp -s "$PYTHON/$f" "$AGENT/$f"; then
       echo "templates/agent-template: $f differs from python-template"
       drift=1
