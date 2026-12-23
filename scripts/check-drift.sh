@@ -133,11 +133,12 @@ for repo in "$ROOT"/tools/*; do
 done
 
 # agent-template is python-template with the agent layer added. Every other file matches python-template, except
-# the files that carry the name of the template.
+# the files that carry the name of the template, and the security standing, whose agent row applies.
 PYTHON="$ROOT/templates/python-template"
 AGENT="$ROOT/templates/agent-template"
 OWN_FILES=(AGENTS.md README.md .gitignore flake.nix flake.lock pyproject.toml uv.lock docs/adr/README.md
-  template/AGENTS.md template/adr/0000-template-contract.md template/scope.nix template/shared.txt)
+  template/AGENTS.md template/adr/0000-template-contract.md template/scope.nix template/shared.txt
+  docs/reference/security-standing.md)
 if [[ -d "$AGENT" ]]; then
   while IFS= read -r f; do
     [[ " ${OWN_FILES[*]} " == *" $f "* ]] && continue
