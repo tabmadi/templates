@@ -15,7 +15,7 @@ SHARED+=(LICENSE .github/SECURITY.md template/shared.txt)
 # A platform also keeps a long form of some base ADRs. Each holds every rule line of the base ADR, word for word.
 declare -A LONG_FORM=(
   [sovereign-platform-template]="docs/adr/0002-tool-adoption.md docs/adr/0112-release-and-versioning.md docs/adr/0202-secrets.md docs/adr/0203-policy-enforcement.md docs/adr/0602-behaviour-requirements.md docs/adr/0701-product-design-and-discovery.md"
-  [nextjs-mvp-template]="docs/adr/0602-behaviour-requirements.md"
+  [nextjs-mvp-template]="docs/adr/0112-release-and-versioning.md docs/adr/0203-policy-enforcement.md docs/adr/0602-behaviour-requirements.md"
 )
 PLATFORM=(nextjs-mvp-template sovereign-platform-template)
 ADR_0001=docs/adr/0001-documentation-conventions.md
