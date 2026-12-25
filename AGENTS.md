@@ -9,3 +9,4 @@ Read [README.md](README.md) first. Its [Conventions](README.md#conventions) sect
 - No backward compatibility. Never commit a command, option, or config field that exists only for a migration, such as a rename map or a deprecated fallback. Run the migration once by hand, and commit only the end state.
 - agent-template is python-template with the agent layer added. A change to python-template goes to agent-template in the same pass.
 - A periodic review of a platform follows its `docs/guide/periodic-review.md`, per its ADR-0004. Review both platforms together. In stage 3, compare them: one kind of thing gets one answer in both. After the fix pass, run `scripts/check-drift.sh`.
+- Another OS or CPU, such as macOS, Windows, or ARM, is not our concern. Never add a workaround, a support note, or a CI job for one. See "One machine" in the README.
