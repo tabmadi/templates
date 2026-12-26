@@ -76,7 +76,7 @@ A template runs this code through a pinned tag, never through these checkouts. A
 | Script | Does |
 | --- | --- |
 | `scripts/commit-all.sh "message"` | Commits all changes, staged, unstaged, and untracked, in every submodule and then in this repo, with one message |
-| `scripts/push-all.sh` | Pushes the current branch of every submodule and then of this repo |
+| `scripts/push-all.sh` | Pushes the current branch of every submodule with its annotated tags, such as a tabkit release, and then this repo |
 | `scripts/check-drift.sh` | Compares the shared files of every template on the Nix baseline with github-project-template, and agent-template with python-template |
 
 ## Getting started
