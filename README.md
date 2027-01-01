@@ -18,6 +18,7 @@ Every template follows one documentation convention and one toolchain. This repo
 - **Each kind of doc has one place.** The README helps a reader choose the repo and start. `docs/` holds procedures and lookups. An ADR holds a decision.
 - **One toolchain shape.** Nix pins every tool, and `just` runs every task. Every repo has the recipes `setup`, `format`, `lint`, `test`, `check`, and `ci`, and its git hooks and CI workflow both run `just ci`.
 - **One machine.** Every repo is built and tested on one Linux x86-64 laptop. It may work elsewhere with small changes, and those changes belong to the team that adopts it. No repo keeps a list of supported or unsupported systems, and no file works around another OS or CPU.
+- **No template history in a copied file.** A file that a project copies states only the present: no date of a check, no log, and no changelog. Git holds the history, and a project never copies git. TPL-0000 of each template holds the rule.
 - **The size depends on the kind of repo.** A rule that is right for a platform is too heavy for a small template.
 
 | Size | Repos | README sections | ADRs | Requirements |
